@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D3 Barbearia | Estilo e Tradição</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat e Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+        }
+        h1, h2, h3, .nav-link {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .gold-accent {
+            color: #D4AF37;
+        }
+        .bg-gold {
+            background-color: #D4AF37;
+        }
+        .border-gold {
+            border-color: #D4AF37;
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .card-glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .card-glass:hover {
+            border-color: #D4AF37;
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header / Navbar -->
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-3xl font-extrabold tracking-tighter">D3 <span class="gold-accent">BARBEARIA</span></span>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="hover:text-[#D4AF37] transition-colors uppercase text-sm font-semibold tracking-widest">Início</a>
+                    <a href="#servicos" class="hover:text-[#D4AF37] transition-colors uppercase text-sm font-semibold tracking-widest">Serviços</a>
+                    <a href="#produtos" class="hover:text-[#D4AF37] transition-colors uppercase text-sm font-semibold tracking-widest">Produtos</a>
+                    <a href="#galeria" class="hover:text-[#D4AF37] transition-colors uppercase text-sm font-semibold tracking-widest">Galeria</a>
+                    <a href="#sobre" class="hover:text-[#D4AF37] transition-colors uppercase text-sm font-semibold tracking-widest">Sobre</a>
+                    <a href="#contato" class="hover:text-[#D4AF37] transition-colors uppercase text-sm font-semibold tracking-widest">Contato</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-white focus:outline-none">
+                        <i class="fa-solid fa-bars-staggered text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu List -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black border-b border-white/10 px-4 py-6 space-y-4">
+            <a href="#inicio" class="block text-lg font-semibold uppercase tracking-widest">Início</a>
+            <a href="#servicos" class="block text-lg font-semibold uppercase tracking-widest">Serviços</a>
+            <a href="#produtos" class="block text-lg font-semibold uppercase tracking-widest">Produtos</a>
+            <a href="#galeria" class="block text-lg font-semibold uppercase tracking-widest">Galeria</a>
+            <a href="#sobre" class="block text-lg font-semibold uppercase tracking-widest">Sobre</a>
+            <a href="#contato" class="block text-lg font-semibold uppercase tracking-widest">Contato</a>
+        </div>
+    </nav>
+
+    <!-- Seção Hero -->
+    <section id="inicio" class="hero-gradient h-screen flex items-center justify-center text-center px-4">
+        <div data-aos="fade-up" data-aos-duration="1000">
+            <h2 class="text-gold uppercase tracking-[0.3em] font-semibold mb-4 text-sm md:text-base">Bem-vindo à excelência</h2>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-8 leading-tight">D3 BARBEARIA<br><span class="text-white/80">Estilo & Confiança</span></h1>
+            <p class="max-w-xl mx-auto text-gray-400 mb-10 text-lg">Onde a tradição encontra a modernidade. Oferecemos um serviço de elite para o homem contemporâneo.</p>
+            <a href="#contato" class="bg-gold hover:bg-yellow-600 text-black font-bold py-4 px-10 rounded-none transition-all duration-300 uppercase tracking-widest text-sm inline-block shadow-lg hover:shadow-yellow-500/20">
+                Agendar Horário
+            </a>
+        </div>
+    </section>
+
+    <!-- Seção Serviços -->
+    <section id="servicos" class="py-24 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 uppercase tracking-tighter">Nossos <span class="gold-accent">Serviços</span></h2>
+                <div class="h-1 w-20 bg-gold mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Corte -->
+                <div class="card-glass p-8 flex items-center justify-between" data-aos="fade-right">
+                    <div class="flex items-center">
+                        <div class="w-16 h-16 bg-white/5 flex items-center justify-center rounded-full mr-6">
+                            <i class="fa-solid fa-scissors gold-accent text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold uppercase tracking-wide">Corte Clássico</h3>
+                            <p class="text-gray-400 text-sm">Degradê, tesoura ou máquina.</p>
+                        </div>
+                    </div>
+                    <span class="text-2xl font-bold gold-accent">R$ 35</span>
+                </div>
+
+                <!-- Barba -->
+                <div class="card-glass p-8 flex items-center justify-between" data-aos="fade-left">
+                    <div class="flex items-center">
+                        <div class="w-16 h-16 bg-white/5 flex items-center justify-center rounded-full mr-6">
+                            <i class="fa-solid fa-razor-blade gold-accent text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold uppercase tracking-wide">Barba Premium</h3>
+                            <p class="text-gray-400 text-sm">Toalha quente e navalha.</p>
+                        </div>
+                    </div>
+                    <span class="text-2xl font-bold gold-accent">R$ 35</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Produtos -->
+    <section id="produtos" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 uppercase tracking-tighter">Produtos <span class="gold-accent">Exclusivos</span></h2>
+                <p class="text-gray-400">Leve a experiência da D3 para casa.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Produto 1 -->
+                <div class="card-glass p-6 text-center group" data-aos="zoom-in">
+                    <div class="h-64 bg-zinc-800 mb-6 flex items-center justify-center overflow-hidden">
+                        <i class="fa-solid fa-jar text-6xl text-white/10 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 uppercase">Pomada Efeito Matte</h3>
+                    <p class="text-gray-400 mb-4">Fixação forte e acabamento natural.</p>
+                    <span class="text-gold font-bold text-xl block mb-6">R$ 45,90</span>
+                    <button class="w-full border border-gold py-2 hover:bg-gold hover:text-black transition-all duration-300 font-bold uppercase text-xs tracking-widest">Adicionar ao Carrinho</button>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="card-glass p-6 text-center group" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="h-64 bg-zinc-800 mb-6 flex items-center justify-center overflow-hidden">
+                        <i class="fa-solid fa-droplet text-6xl text-white/10 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 uppercase">Óleo para Barba</h3>
+                    <p class="text-gray-400 mb-4">Hidratação profunda e brilho controlado.</p>
+                    <span class="text-gold font-bold text-xl block mb-6">R$ 39,90</span>
+                    <button class="w-full border border-gold py-2 hover:bg-gold hover:text-black transition-all duration-300 font-bold uppercase text-xs tracking-widest">Adicionar ao Carrinho</button>
+                </div>
+
+                <!-- Produto 3 -->
+                <div class="card-glass p-6 text-center group" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="h-64 bg-zinc-800 mb-6 flex items-center justify-center overflow-hidden">
+                        <i class="fa-solid fa-soap text-6xl text-white/10 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 uppercase">Shampoo Mentolado</h3>
+                    <p class="text-gray-400 mb-4">Limpeza refrescante para fios e couro.</p>
+                    <span class="text-gold font-bold text-xl block mb-6">R$ 32,90</span>
+                    <button class="w-full border border-gold py-2 hover:bg-gold hover:text-black transition-all duration-300 font-bold uppercase text-xs tracking-widest">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Galeria -->
+    <section id="galeria" class="py-24 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 uppercase tracking-tighter">Nosso <span class="gold-accent">Portfólio</span></h2>
+                <div class="h-1 w-20 bg-gold mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Corte" class="grayscale hover:grayscale-0 transition-all duration-500 w-full h-64 object-cover" data-aos="flip-left">
+                <img src="https://images.unsplash.com/photo-1599351473299-d83950af757a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Corte" class="grayscale hover:grayscale-0 transition-all duration-500 w-full h-64 object-cover" data-aos="flip-left" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1536768139911-e290a59011e4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Corte" class="grayscale hover:grayscale-0 transition-all duration-500 w-full h-64 object-cover" data-aos="flip-left" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1512690117789-8fe320a39943?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Corte" class="grayscale hover:grayscale-0 transition-all duration-500 w-full h-64 object-cover" data-aos="flip-left" data-aos-delay="300">
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre -->
+    <section id="sobre" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="flex-1" data-aos="fade-right">
+                    <h2 class="text-4xl font-bold mb-6 uppercase">A História da <br><span class="gold-accent">D3 Barbearia</span></h2>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Fundada com o intuito de resgatar o cuidado masculino de alto padrão, a D3 Barbearia tornou-se referência em sofisticação e estilo. Nosso ambiente foi projetado para ser mais do que apenas um lugar para cortar o cabelo; é um refúgio para o homem que valoriza sua imagem e o tempo de qualidade.
+                    </p>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        Combinamos técnicas clássicas de barbearia com as tendências mais modernas do mercado mundial, garantindo que cada cliente saia com a confiança renovada.
+                    </p>
+                    <div class="flex gap-8">
+                        <div>
+                            <span class="text-3xl font-bold block">10+</span>
+                            <span class="text-gray-500 text-sm uppercase tracking-widest">Anos de Experiência</span>
+                        </div>
+                        <div>
+                            <span class="text-3xl font-bold block">5k+</span>
+                            <span class="text-gray-500 text-sm uppercase tracking-widest">Clientes Satisfeitos</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 relative" data-aos="fade-left">
+                    <div class="absolute -top-4 -left-4 w-full h-full border-2 border-gold -z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1593702295094-0130635905d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Interior da Barbearia" class="w-full grayscale shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Contato -->
+    <section id="contato" class="py-24 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 uppercase tracking-tighter">Contato & <span class="gold-accent">Localização</span></h2>
+                <div class="h-1 w-20 bg-gold mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 max-w-5xl mx-auto">
+                <!-- Info de Contato -->
+                <div class="space-y-8" data-aos="fade-up">
+                    <div class="flex items-start">
+                        <i class="fa-solid fa-location-dot gold-accent text-2xl mt-1 mr-4"></i>
+                        <div>
+                            <h4 class="text-lg font-bold uppercase">Localização</h4>
+                            <p class="text-gray-400">[Endereço da Barbearia aqui]</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fa-solid fa-phone gold-accent text-2xl mt-1 mr-4"></i>
+                        <div>
+                            <h4 class="text-lg font-bold uppercase">Telefone / WhatsApp</h4>
+                            <p class="text-gray-400">[Número de contato aqui]</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fa-solid fa-clock gold-accent text-2xl mt-1 mr-4"></i>
+                        <div>
+                            <h4 class="text-lg font-bold uppercase">Horário de Funcionamento</h4>
+                            <p class="text-gray-400">Seg - Sex: 09h às 20h <br>Sáb: 08h às 18h</p>
+                        </div>
+                    </div>
+                    <div class="pt-6">
+                        <h4 class="text-lg font-bold uppercase mb-4">Siga-nos</h4>
+                        <div class="flex space-x-6">
+                            <a href="#" class="text-white hover:text-gold text-2xl"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="text-white hover:text-gold text-2xl"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="#" class="text-white hover:text-gold text-2xl"><i class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário Placeholder -->
+                <div class="card-glass p-8" data-aos="fade-up">
+                    <form onsubmit="return false;" class="space-y-4">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest mb-2 font-bold">Seu Nome</label>
+                            <input type="text" class="w-full bg-zinc-800 border-none p-3 text-white focus:ring-1 focus:ring-gold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest mb-2 font-bold">Assunto</label>
+                            <select class="w-full bg-zinc-800 border-none p-3 text-white focus:ring-1 focus:ring-gold outline-none">
+                                <option>Agendamento</option>
+                                <option>Dúvidas</option>
+                                <option>Outros</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest mb-2 font-bold">Mensagem</label>
+                            <textarea rows="4" class="w-full bg-zinc-800 border-none p-3 text-white focus:ring-1 focus:ring-gold outline-none"></textarea>
+                        </div>
+                        <button class="w-full bg-gold py-4 text-black font-extrabold uppercase tracking-[0.2em] text-sm hover:bg-yellow-600 transition-colors">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t border-white/5 text-center text-gray-500 text-sm">
+        <p>&copy; 2023 D3 Barbearia. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicializa animações
+        AOS.init({
+            duration: 800,
+            offset: 100,
+            once: true
+        });
+
+        // Menu Mobile Toggle
+        const mobileBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fecha menu ao clicar em links (Mobile)
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
